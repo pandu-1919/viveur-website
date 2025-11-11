@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cakes - Food Delivery</title>
+    <link rel="stylesheet" href="cakes.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <img src="https://www.creativefabrica.com/wp-content/uploads/2020/02/10/Delivery-Logo-Graphics-1-12.jpg" alt="Logo" class="logo">
+            <a href="cart.html" class="cart-link">🛒 View Cart</a>
+
+        </div>
+    </header>
+
+    <!-- Filter Options Moved Outside -->
+    
+
+    <section class="cakes-hero">
+        <h1>Cakes</h1>
+        <p>Taste these delectable classics, delectable cakes to make your day.</p>
+    </section>
+
+    <section class="restaurant-list">
+        <div class="restaurant-item">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.IKFlkOTsu73IEbe0HhC3XAHaLH?pid=Api&P=0&h=180" alt="The Cake House">
+            <div class="restaurant-info">
+                <h3>The Cake House</h3>
+                <p><span class="rating">4.5</span> • 20–30 mins</p>
+                <p>Cakes, Desserts, Banjara Hills</p>
+                <p>₹100 OFF on orders above ₹500</p>
+                <button class="add-to-cart" onclick="addToCart('The Cake House')">Add to Cart</button>
+            </div>
+        </div>
+    
+        <div class="restaurant-item">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.TrO4b54t8UK6Z7MeHrC1vAHaE8?pid=Api&P=0&h=180" alt="Sweet Layers">
+            <div class="restaurant-info">
+                <h3>Sweet Layers</h3>
+                <p><span class="rating">4.4</span> • 25–35 mins</p>
+                <p>Cakes, Pastries, Desserts, Jubilee Hills</p>
+                <p>Flat 15% OFF on Black Forest Cake</p>
+                <button class="add-to-cart" onclick="addToCart('Sweet Layers')">Add to Cart</button>
+
+            </div>
+        </div>
+    
+        <div class="restaurant-item">
+            <img src="https://thebusybaker.ca/wp-content/uploads/2019/09/best-ever-from-scratch-chocolate-cupcakes-fb-ig-3.jpg" alt="Cake Walk">
+            <div class="restaurant-info">
+                <h3>Cake Walk</h3>
+                <p><span class="rating">4.6</span> • 30–40 mins</p>
+                <p>Cakes, Pastries, Kondapur</p>
+                <p>Buy 1 Get 1 Free on Carrot Cakes</p>
+                <button class="add-to-cart" onclick="addToCart('Cake Walk')">Add to Cart</button>
+
+            </div>
+        </div>
+    </section>
+    <script>
+        // Add item to local storage (cart)
+        function addToCart(itemName) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.push(itemName);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert(itemName + " added to cart!");
+        }
+    </script>
+    
+</body>
+</html>    

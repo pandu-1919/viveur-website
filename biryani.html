@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biryani - Viveur Food Delivery</title>
+    <link rel="stylesheet" href="biryani.css">
+    <style>
+        .add-to-cart {
+            background-color: #ff6600;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .add-to-cart:hover {
+            background-color: #e65c00;
+        }
+        .cart-link {
+            font-weight: bold;
+            color: orange;
+            text-decoration: none;
+            margin-left: auto;
+            margin-right: 15px;
+        }
+        .cart-link:hover {
+            color: darkorange;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <img src="https://www.creativefabrica.com/wp-content/uploads/2020/02/10/Delivery-Logo-Graphics-1-12.jpg" alt="Logo" class="logo">
+            <a href="cart.html" class="cart-link">🛒 View Cart</a>
+        </div>
+    </header>
+
+    <section class="biryani-hero">
+        <h1>Biryani</h1>
+        <p>Taste these delectable classics, delectable biryanis to make your day.</p>
+    </section>
+
+    <section class="restaurant-list">
+        <div class="restaurant-item">
+            <img src="https://www.rvcj.com/wp-content/uploads/2019/07/Hydrebadi-Biryani.jpg" alt="Balaji Family Dhaba">
+            <div class="restaurant-info">
+                <h3>Balaji Family Dhaba</h3>
+                <p><span class="rating">4.2</span> • 30–35 mins</p>
+                <p>Chinese, Attapur</p>
+                <button class="add-to-cart" onclick="addToCart('Balaji Family Dhaba')">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="restaurant-item">
+            <img src="https://www.mistay.in/travel-blog/content/images/2020/07/biriyani-end-2.jpg" alt="Kinara Grand">
+            <div class="restaurant-info">
+                <h3>Kinara Grand</h3>
+                <p><span class="rating">4.3</span> • 20–25 mins</p>
+                <p>Biryani, North Indian, Chinese, Attapur</p>
+                <p>₹100 OFF ABOVE ₹299</p>
+                <button class="add-to-cart" onclick="addToCart('Kinara Grand')">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="restaurant-item">
+            <img src="https://newsmeter.in/h-upload/2023/01/28/337952-whatsapp-image-2023-01-28-at-94404-am.jpg" alt="Dine Hill">
+            <div class="restaurant-info">
+                <h3>Dine Hill</h3>
+                <p><span class="rating">4.2</span> • 35–40 mins</p>
+                <p>Arabian, Biryani, Chinese, Masab Tank</p>
+                <button class="add-to-cart" onclick="addToCart('Dine Hill')">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Add item to local storage (cart)
+        function addToCart(itemName) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.push(itemName);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert(itemName + " added to cart!");
+        }
+    </script>
+</body>
+</html>
